@@ -1,0 +1,44 @@
+MediWell Pharma – Node.js + Express + MySQL
+
+STRUCTURE
+ backend/   API Express (auth JWT, produits, statistiques, utilisateurs) + MySQL
+ frontend/  HTML / CSS / JavaScript (servi automatiquement par Express)
+
+INSTALLATION
+ 1. Installer Node.js 18+ et MySQL 8 (ou MariaDB 10.4+), puis démarrer MySQL.
+ 2. cd backend
+    npm install
+ 3. Copier .env.example en .env et renseigner DB_USER, DB_PASSWORD et JWT_SECRET.
+    (secret conseillé : node -e "console.log(require('crypto').randomBytes(48).toString('hex'))")
+ 4. npm run db:init     -> crée la base, les tables, l'admin et des produits d'exemple
+ 5. npm start           -> ouvrir http://localhost:3000
+
+COMPTE ADMIN (modifiable dans .env avant db:init) : admin@mediwell.com / admin123
+
+RÔLES
+ - Admin  -> dashboard.html : produits (ajouter / modifier / supprimer), commandes (marquer livrée,
+             annuler = stock remis), statistiques, ventes, utilisateurs, rapports PDF.
+ - Client -> shop.html : catalogue, panier, passage de commande (paiement à la livraison),
+             historique de ses commandes. Un client ne peut pas modifier les produits.
+ - L'inscription par e-mail crée toujours un compte client.
+
+MISE À JOUR D'UNE VERSION PRÉCÉDENTE : relancez simplement "npm run db:init"
+ (ajoute les tables orders et order_items sans toucher aux données existantes).
+
+API (en-tête Authorization: Bearer <token>)
+ POST   /api/auth/register   {name,email,password}
+ POST   /api/auth/login      {email,password}
+ GET    /api/auth/me
+ GET    /api/products        (tous les utilisateurs connectés)
+ POST   /api/products        (admin)  {name,category,price,stock,expiry}
+ PUT    /api/products/:id    (admin)
+ DELETE /api/products/:id    (admin)
+ POST   /api/orders          (client) {items:[{productId,quantity}]}
+ GET    /api/orders/mine     (client)
+ GET    /api/orders          (admin)
+ PATCH  /api/orders/:id/status (admin) {status:'delivered'|'cancelled'}
+ GET    /api/stats           (admin)
+ GET    /api/users           (admin)
+
+Remarques : mots de passe hachés (bcrypt), requêtes SQL préparées, limitation des tentatives
+de connexion. Pour la production, ajoutez HTTPS et changez le mot de passe admin.

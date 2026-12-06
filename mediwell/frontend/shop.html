@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique – MediWell Pharma</title>
+<link rel="stylesheet" href="css/dashboard.css"><link rel="stylesheet" href="css/shop.css"></head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="brand"><i>+</i>Pharmacie</div>
+  <h6>BOUTIQUE</h6>
+  <button class="nav active" data-view="shop"><span>🛍️</span>Produits</button>
+  <button class="nav" data-view="orders"><span>📦</span>Mes commandes</button>
+  <button class="nav logout" id="logout"><span>⏻</span>Déconnexion</button>
+ </aside>
+ <main class="main">
+  <div class="top">
+   <input class="search" id="search" type="search" placeholder="Rechercher un médicament…" aria-label="Rechercher">
+   <div class="user"><div class="av" id="avatar"></div><div><b id="uname"></b><small id="uemail"></small></div></div>
+   <button class="btn btn-dark cartbtn" id="cartBtn">🛒 Panier <b id="cartCount">0</b></button>
+  </div>
+  <div id="view"></div>
+ </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+ <header><h3>Mon panier</h3><button class="btn btn-soft btn-sm" id="closeCart">Fermer</button></header>
+ <div id="cartList"></div><footer id="cartFoot"></footer>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="js/api.js"></script><script src="js/shop.js"></script>
+</body></html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pharmacie – Tableau de bord</title><link rel="stylesheet" href="css/dashboard.css"></head>
+<body>
+<div class="app">
+ <aside class="side">
+  <div class="brand"><i>+</i>Pharmacie</div>
+  <h6>MENU PRINCIPAL</h6>
+  <button class="nav active" data-view="dashboard"><span>▦</span>Tableau de bord</button>
+  <button class="nav" data-view="products"><span>💊</span>Produits</button>
+  <button class="nav" data-view="orders"><span>🧾</span>Commandes</button>
+  <h6>ANALYSE</h6>
+  <button class="nav" data-view="stats"><span>📊</span>Statistiques</button>
+  <button class="nav" data-view="users" id="navUsers"><span>👥</span>Utilisateurs</button>
+  <h6>RAPPORTS</h6>
+  <button class="nav" data-view="reports"><span>📄</span>Rapports PDF</button>
+  <button class="nav logout" id="logout"><span>⏻</span>Déconnexion</button>
+ </aside>
+ <main class="main">
+  <div class="top">
+   <input class="search" id="search" type="search" placeholder="Rechercher un produit…" aria-label="Rechercher">
+   <div class="user"><div class="av" id="avatar"></div><div><b id="uname"></b><small id="uemail"></small></div><span class="role" id="urole"></span></div>
+  </div>
+  <div id="view"></div>
+ </main>
+</div>
+
+<div class="modal" id="modal"><form id="pform" novalidate>
+ <h3 id="mtitle">Ajouter un produit</h3>
+ <input type="hidden" id="pid">
+ <label for="pname">Nom du produit</label><input id="pname" required>
+ <label for="pcat">Catégorie</label><input id="pcat" list="cats" required><datalist id="cats"></datalist>
+ <div class="row">
+  <div><label for="pprice">Prix (TND)</label><input id="pprice" type="number" min="0" step="0.01" required></div>
+  <div><label for="pstock">Stock</label><input id="pstock" type="number" min="0" step="1" required></div>
+ </div>
+ <label for="pexp">Date d'expiration</label><input id="pexp" type="date" required>
+ <div class="foot"><button type="button" class="btn btn-soft" id="cancel">Annuler</button><button class="btn btn-dark" type="submit">Enregistrer</button></div>
+</form></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+<script src="js/api.js"></script><script src="js/dashboard.js"></script>
+</body></html>

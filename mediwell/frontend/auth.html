@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connexion – MediWell Pharma</title><link rel="stylesheet" href="css/style.css"></head>
+<body><div class="auth-page">
+ <aside class="auth-side">
+  <a class="logo" href="index.html"><i>+</i><span>MediWell<small>PHARMA</small></span></a>
+  <div><h2>Gérez votre pharmacie en toute simplicité.</h2><p>Produits, stocks, statistiques et rapports PDF : tout au même endroit.</p></div>
+  <small style="opacity:.7">© 2026 MediWell Pharma</small>
+ </aside>
+ <main class="auth-box"><div class="card">
+  <div class="tabs"><button class="tab active" data-tab="login">Connexion</button><button class="tab" data-tab="signup">Inscription</button></div>
+
+  <form id="loginForm" novalidate>
+   <h1>Bon retour 👋</h1><p class="sub">Connectez-vous avec votre adresse e-mail.</p>
+   <label for="loginEmail">E-mail</label><input id="loginEmail" type="email" placeholder="vous@exemple.com" autocomplete="email">
+   <label for="loginPass">Mot de passe</label><input id="loginPass" type="password" placeholder="••••••••" autocomplete="current-password">
+   <button class="btn btn-primary" type="submit">Se connecter</button>
+   <div class="hint">Compte administrateur : <b>admin@mediwell.com</b> / <b>admin123</b></div>
+  </form>
+
+  <form id="signupForm" novalidate hidden>
+   <h1>Créer un compte</h1><p class="sub">Rejoignez MediWell Pharma en quelques secondes.</p>
+   <label for="signName">Nom complet</label><input id="signName" type="text" placeholder="Prénom Nom" autocomplete="name">
+   <label for="signEmail">E-mail</label><input id="signEmail" type="email" placeholder="vous@exemple.com" autocomplete="email">
+   <label for="signPass">Mot de passe</label><input id="signPass" type="password" placeholder="6 caractères minimum" autocomplete="new-password">
+   <label for="signPass2">Confirmer le mot de passe</label><input id="signPass2" type="password" autocomplete="new-password">
+   <button class="btn btn-primary" type="submit">Créer mon compte</button>
+  </form>
+  <p id="msg" role="alert"></p>
+  <a class="back" href="index.html">← Retour au site</a>
+ </div></main></div>
+<script src="js/api.js"></script><script src="js/auth.js"></script></body></html>
